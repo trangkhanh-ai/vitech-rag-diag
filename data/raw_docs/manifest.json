@@ -1,0 +1,92 @@
+{
+  "project": "ViTech-RAG-Diag",
+  "stage": "stage1_vertical_slice",
+  "fetched_at_utc": "2026-12-08T12:35:42.719835+00:00",
+  "total_docs": 7,
+  "documents": [
+    {
+      "doc_id": "pytorch_tensor_view",
+      "library": "pytorch",
+      "version": "v2.5.1",
+      "repo": "pytorch/pytorch",
+      "source_path": "docs/source/tensor_view.rst",
+      "local_relpath": "pytorch/tensor_view.rst",
+      "raw_url": "https://raw.githubusercontent.com/pytorch/pytorch/v2.5.1/docs/source/tensor_view.rst",
+      "bytes": 4096,
+      "lines": 101,
+      "sha256": "2ba65ea4a5e3cce8144c2557c4d9d0aa04c888e511ce9846e03cbdfe7df8bfeb"
+    },
+    {
+      "doc_id": "pytorch_cuda_notes",
+      "library": "pytorch",
+      "version": "v2.5.1",
+      "repo": "pytorch/pytorch",
+      "source_path": "docs/source/notes/cuda.rst",
+      "local_relpath": "pytorch/cuda.rst",
+      "raw_url": "https://raw.githubusercontent.com/pytorch/pytorch/v2.5.1/docs/source/notes/cuda.rst",
+      "bytes": 57131,
+      "lines": 1301,
+      "sha256": "f0aa053b44041dbb8a444d1f43cd2c5ae70dc2ad2f8420bf665f60bcc334504a"
+    },
+    {
+      "doc_id": "pytorch_autograd_notes",
+      "library": "pytorch",
+      "version": "v2.5.1",
+      "repo": "pytorch/pytorch",
+      "source_path": "docs/source/notes/autograd.rst",
+      "local_relpath": "pytorch/autograd.rst",
+      "raw_url": "https://raw.githubusercontent.com/pytorch/pytorch/v2.5.1/docs/source/notes/autograd.rst",
+      "bytes": 45223,
+      "lines": 959,
+      "sha256": "40473b9c8359fa054f1290daa6b373ba0a3e85ea84d5f3d2ba0cdfeb8d02806b"
+    },
+    {
+      "doc_id": "fastapi_async",
+      "library": "fastapi",
+      "version": "0.115.6",
+      "repo": "fastapi/fastapi",
+      "source_path": "docs/en/docs/async.md",
+      "local_relpath": "fastapi/async.md",
+      "raw_url": "https://raw.githubusercontent.com/fastapi/fastapi/0.115.6/docs/en/docs/async.md",
+      "bytes": 24057,
+      "lines": 445,
+      "sha256": "950ab6c56f84d94c97a344ba622d33046ef8b3ca050d6918b2de0d92c6672604"
+    },
+    {
+      "doc_id": "fastapi_deps_yield",
+      "library": "fastapi",
+      "version": "0.115.6",
+      "repo": "fastapi/fastapi",
+      "source_path": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+      "local_relpath": "fastapi/dependencies-with-yield.md",
+      "raw_url": "https://raw.githubusercontent.com/fastapi/fastapi/0.115.6/docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+      "bytes": 12421,
+      "lines": 276,
+      "sha256": "73effef69ecbae599eb4062de47dcfec4c6af3545b508fb0d7205df30253fe64"
+    },
+    {
+      "doc_id": "fastapi_cors",
+      "library": "fastapi",
+      "version": "0.115.6",
+      "repo": "fastapi/fastapi",
+      "source_path": "docs/en/docs/tutorial/cors.md",
+      "local_relpath": "fastapi/cors.md",
+      "raw_url": "https://raw.githubusercontent.com/fastapi/fastapi/0.115.6/docs/en/docs/tutorial/cors.md",
+      "bytes": 5198,
+      "lines": 87,
+      "sha256": "4e6997bf324235b87227681a5b2cfc2233d31fc2e3e875d8cd274d41195c2e0c"
+    },
+    {
+      "doc_id": "fastapi_background_tasks",
+      "library": "fastapi",
+      "version": "0.115.6",
+      "repo": "fastapi/fastapi",
+      "source_path": "docs/en/docs/tutorial/background-tasks.md",
+      "local_relpath": "fastapi/background-tasks.md",
+      "raw_url": "https://raw.githubusercontent.com/fastapi/fastapi/0.115.6/docs/en/docs/tutorial/background-tasks.md",
+      "bytes": 4743,
+      "lines": 87,
+      "sha256": "8e20cfa32a7e26582da71dd28a5a27739b956e0366327e5bc2f5e7daa04aef4f"
+    }
+  ]
+}

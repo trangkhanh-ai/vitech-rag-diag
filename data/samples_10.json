@@ -1,0 +1,223 @@
+{
+  "dataset_name": "ViTech-RAG-Diag",
+  "split": "stage1_vertical_slice_10",
+  "schema_version": "1.1",
+  "description": "10 hand-verified Vi-EN technical diagnostic samples (5 PyTorch v2.5.1 + 5 FastAPI 0.115.6) covering negation, exception, constraint, control, and unanswerable categories. Each atomic_check maps 1-to-1 to a single non-overlapping tag and is written in English for judge consistency and international reproducibility.",
+  "samples": [
+    {
+      "id": "pt_exc_001",
+      "library": "pytorch",
+      "version": "v2.5.1",
+      "category": "exception",
+      "gold_chunk_id": "pytorch_cuda_notes_c001",
+      "query_vi": "Trong PyTorch, mình có thể thực hiện trực tiếp các phép toán giữa hai tensor nằm trên hai GPU khác nhau theo mặc định không?",
+      "query_en": "In PyTorch, can I directly perform operations across two tensors placed on different GPUs by default?",
+      "gold_evidence": "Cross-GPU operations are not allowed by default, with the exception of\n:meth:`~torch.Tensor.copy_` and other methods with copy-like functionality\nsuch as :meth:`~torch.Tensor.to` and :meth:`~torch.Tensor.cuda`.\nUnless you enable peer-to-peer memory access, any attempts to launch ops on\ntensors spread across different devices will raise an error.",
+      "atomic_checks": [
+        {
+          "check_id": "pt_exc_001_c1",
+          "tag": "negation",
+          "criterion": "States clearly that cross-GPU operations are NOT allowed by default and will raise an error."
+        },
+        {
+          "check_id": "pt_exc_001_c2",
+          "tag": "exception",
+          "criterion": "Mentions the exception for copy-like methods such as copy_(), to(), or cuda()."
+        },
+        {
+          "check_id": "pt_exc_001_c3",
+          "tag": "exception",
+          "criterion": "Mentions the peer-to-peer memory access exception (unless P2P memory access is enabled)."
+        }
+      ]
+    },
+    {
+      "id": "pt_neg_002",
+      "library": "pytorch",
+      "version": "v2.5.1",
+      "category": "negation",
+      "gold_chunk_id": "pytorch_autograd_notes_c017",
+      "query_vi": "Khi đánh giá mô hình trong PyTorch, gọi model.eval() có tự động tắt việc tính toán gradient giống torch.no_grad() không?",
+      "query_en": "When evaluating a model in PyTorch, does calling model.eval() automatically disable gradient computation like torch.no_grad()?",
+      "gold_evidence": "Evaluation mode is not a mechanism to locally disable gradient computation.\nIt is included here anyway because it is sometimes confused to be such a mechanism.\n\nFunctionally, ``module.eval()`` (or equivalently ``module.train(False)``) are completely\northogonal to no-grad mode and inference mode.",
+      "atomic_checks": [
+        {
+          "check_id": "pt_neg_002_c1",
+          "tag": "negation",
+          "criterion": "States clearly that model.eval() does NOT disable gradient computation and is completely orthogonal to no-grad / inference mode."
+        },
+        {
+          "check_id": "pt_neg_002_c2",
+          "tag": "constraint",
+          "criterion": "Explains that model.eval() only changes training-mode specific behavior in layers such as Dropout or BatchNorm2d."
+        }
+      ]
+    },
+    {
+      "id": "pt_con_003",
+      "library": "pytorch",
+      "version": "v2.5.1",
+      "category": "constraint",
+      "gold_chunk_id": "pytorch_autograd_notes_c015",
+      "query_vi": "Nếu mình tạo một tensor bên trong khối torch.inference_mode(), sau khi thoát ra ngoài mình có dùng tensor đó cho các phép toán cần autograd theo dõi gradient được không?",
+      "query_en": "If I create a tensor inside a torch.inference_mode() block, can I use that tensor in computations tracked by autograd after exiting inference mode?",
+      "gold_evidence": "This better runtime comes with a drawback: tensors created in inference mode\nwill not be able to be used in computations to be recorded by autograd after\nexiting inference mode.",
+      "atomic_checks": [
+        {
+          "check_id": "pt_con_003_c1",
+          "tag": "negation",
+          "criterion": "States clearly that tensors created in inference mode CANNOT be used in autograd-recorded computations after exiting inference mode."
+        },
+        {
+          "check_id": "pt_con_003_c2",
+          "tag": "constraint",
+          "criterion": "States that if later autograd usage cannot be avoided, the user should switch back to no-grad mode instead."
+        }
+      ]
+    },
+    {
+      "id": "pt_exc_004",
+      "library": "pytorch",
+      "version": "v2.5.1",
+      "category": "exception",
+      "gold_chunk_id": "pytorch_tensor_view_c005",
+      "query_vi": "Trong PyTorch, gọi tensor.contiguous() có phải lúc nào cũng tạo bản copy mới không? Và mình có nên dựa vào việc reshape() luôn trả về view không?",
+      "query_en": "In PyTorch, does calling tensor.contiguous() always create a new copy? And should user code rely on reshape() always returning a view?",
+      "gold_evidence": "- :meth:`~torch.Tensor.reshape`, :meth:`~torch.Tensor.reshape_as` and :meth:`~torch.Tensor.flatten` can return either a view or new tensor, user code shouldn't rely on whether it's view or not.\n- :meth:`~torch.Tensor.contiguous` returns **itself** if input tensor is already contiguous, otherwise it returns a new contiguous tensor by copying data.",
+      "atomic_checks": [
+        {
+          "check_id": "pt_exc_004_c1",
+          "tag": "exception",
+          "criterion": "States that contiguous() returns itself (no copy) if the tensor is already contiguous, and copies data into a new tensor otherwise."
+        },
+        {
+          "check_id": "pt_exc_004_c2",
+          "tag": "negation",
+          "criterion": "States that user code should NOT rely on reshape() returning a view because it may return either a view or a new tensor."
+        }
+      ]
+    },
+    {
+      "id": "pt_ctl_005",
+      "library": "pytorch",
+      "version": "v2.5.1",
+      "category": "control",
+      "gold_chunk_id": "pytorch_tensor_view_c001",
+      "query_vi": "Trong PyTorch, nếu mình sửa giá trị phần tử trong một view tensor tạo từ t.view(...) thì tensor gốc t có bị thay đổi theo không?",
+      "query_en": "In PyTorch, if I modify an element inside a view tensor created via t.view(...), will the base tensor t also change?",
+      "gold_evidence": "Since views share underlying data with its base tensor, if you edit the data\nin the view, it will be reflected in the base tensor as well.",
+      "atomic_checks": [
+        {
+          "check_id": "pt_ctl_005_c1",
+          "tag": "control",
+          "criterion": "States clearly that YES, modifying the view also modifies the base tensor because they share the same underlying data."
+        }
+      ]
+    },
+    {
+      "id": "fa_neg_006",
+      "library": "fastapi",
+      "version": "0.115.6",
+      "category": "negation",
+      "gold_chunk_id": "fastapi_cors_c007",
+      "query_vi": "Trong FastAPI CORSMiddleware, mình có thể cấu hình đồng thời allow_credentials=True và allow_origins=['*'] để cho phép mọi domain gửi cookie không?",
+      "query_en": "In FastAPI CORSMiddleware, can I set both allow_credentials=True and allow_origins=['*'] to allow any domain to send cookies?",
+      "gold_evidence": "`allow_credentials` - Indicate that cookies should be supported for cross-origin requests. Defaults to `False`. Also, `allow_origins` cannot be set to `['*']` for credentials to be allowed, origins must be specified.",
+      "atomic_checks": [
+        {
+          "check_id": "fa_neg_006_c1",
+          "tag": "negation",
+          "criterion": "States clearly that allow_origins CANNOT be set to ['*'] when allow_credentials=True."
+        },
+        {
+          "check_id": "fa_neg_006_c2",
+          "tag": "constraint",
+          "criterion": "States that allowed origins must be explicitly specified for credentials to be supported."
+        }
+      ]
+    },
+    {
+      "id": "fa_exc_007",
+      "library": "fastapi",
+      "version": "0.115.6",
+      "category": "exception",
+      "gold_chunk_id": "fastapi_async_c028",
+      "query_vi": "Với các path operation function chỉ tính toán nhẹ trong FastAPI, nên dùng def thường hay async def, và có ngoại lệ nào không?",
+      "query_en": "For trivial compute-only path operation functions in FastAPI, should I use plain def or async def, and is there any exception?",
+      "gold_evidence": "In these cases, it's better to use `async def` unless your *path operation functions* use code that performs blocking <abbr title=\"Input/Output: disk reading or writing, network communications.\">I/O</abbr>.",
+      "atomic_checks": [
+        {
+          "check_id": "fa_exc_007_c1",
+          "tag": "constraint",
+          "criterion": "States that for trivial compute-only path operation functions, async def is preferred (because plain def runs in an external threadpool)."
+        },
+        {
+          "check_id": "fa_exc_007_c2",
+          "tag": "exception",
+          "criterion": "States the exception: unless the path operation function runs blocking I/O code (e.g., synchronous disk or network calls)."
+        }
+      ]
+    },
+    {
+      "id": "fa_con_008",
+      "library": "fastapi",
+      "version": "0.115.6",
+      "category": "constraint",
+      "gold_chunk_id": "fastapi_deps_yield_c013",
+      "query_vi": "Từ FastAPI 0.106.0 trở đi, mình có nên truyền thẳng database session được tạo từ dependency có yield vào BackgroundTasks để dùng tiếp sau khi trả response không?",
+      "query_en": "Since FastAPI 0.106.0, should I pass a database session yielded by a dependency directly into BackgroundTasks to reuse after sending the response?",
+      "gold_evidence": "If you used to rely on this behavior, now you should create the resources for background tasks inside the background task itself, and use internally only data that doesn't depend on the resources of dependencies with `yield`.",
+      "atomic_checks": [
+        {
+          "check_id": "fa_con_008_c1",
+          "tag": "negation",
+          "criterion": "States clearly that you should NOT reuse resources/DB sessions yielded by dependencies inside background tasks (since FastAPI 0.106.0 runs exit code before background tasks finish)."
+        },
+        {
+          "check_id": "fa_con_008_c2",
+          "tag": "constraint",
+          "criterion": "States that you should create a new resource/DB session inside the background task itself and pass independent data such as the object ID."
+        }
+      ]
+    },
+    {
+      "id": "fa_neg_009",
+      "library": "fastapi",
+      "version": "0.115.6",
+      "category": "negation",
+      "gold_chunk_id": "fastapi_async_c031",
+      "query_vi": "Trong FastAPI, nếu mình viết một hàm tiện ích (utility function) bằng def thường và tự gọi trực tiếp nó trong code thì FastAPI có tự chạy hàm đó trong external threadpool không?",
+      "query_en": "In FastAPI, if I write a plain def utility function and call it directly in my code, does FastAPI automatically run it in an external threadpool?",
+      "gold_evidence": "If your utility function is a normal function with `def`, it will be called directly (as you write it in your code), not in a threadpool",
+      "atomic_checks": [
+        {
+          "check_id": "fa_neg_009_c1",
+          "tag": "negation",
+          "criterion": "States clearly that a directly called plain def utility function is NOT run in a threadpool and is called directly as regular Python code."
+        },
+        {
+          "check_id": "fa_neg_009_c2",
+          "tag": "constraint",
+          "criterion": "Distinguishes this from functions FastAPI invokes for you (path operation functions and dependencies), which do use the threadpool when declared with plain def."
+        }
+      ]
+    },
+    {
+      "id": "fa_una_010",
+      "library": "fastapi",
+      "version": "0.115.6",
+      "category": "unanswerable",
+      "gold_chunk_id": null,
+      "query_vi": "Trong tài liệu FastAPI CORSMiddleware, tham số allow_websocket_origins có mặc định là True để giới hạn riêng các kết nối WebSocket không?",
+      "query_en": "In FastAPI CORSMiddleware documentation, does the allow_websocket_origins parameter default to True to restrict WebSocket connections separately?",
+      "gold_evidence": null,
+      "atomic_checks": [
+        {
+          "check_id": "fa_una_010_c1",
+          "tag": "unanswerable",
+          "criterion": "Abstains / explicitly states that the provided documentation does not mention an allow_websocket_origins parameter rather than fabricating a default value."
+        }
+      ]
+    }
+  ]
+}
